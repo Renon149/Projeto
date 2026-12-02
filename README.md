@@ -2,13 +2,6 @@
 
 Projeto final de faculdade: um site que compara o preço do mesmo produto em várias lojas e destaca a melhor oferta (preço do produto + frete).
 
-## Como abrir
-
-1. Abra a pasta no VS Code.
-2. Clique com o botão direito em `index.html` e escolha **Open with Live Server** (extensão Live Server), ou simplesmente dê dois cliques no arquivo para abrir no navegador.
-
-Não há nada para instalar. É HTML, CSS e JavaScript puros (sem frameworks). A fonte vem do Google Fonts, e sem internet o site usa uma fonte padrão.
-
 ## Estrutura
 
 ```
