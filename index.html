@@ -35,5 +35,57 @@
 <script src="js/regras.js"></script>
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>
+<style>
+  /* ===== Acessibilidade: tema e tamanho da letra ===== */
+  .a11y{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;background:var(--bg);border:1px solid var(--text);z-index:9;box-shadow:4px 4px 0 var(--text)}
+  .a11y button{background:none;border:0;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font:700 16px/1 "Barlow Condensed",Arial,sans-serif;color:var(--text)}
+  .a11y button+button{border-left:1px solid var(--line)}
+  .a11y button:hover:not(:disabled){background:var(--inv);color:var(--on-inv)}
+  .a11y button:disabled{opacity:.35;cursor:not-allowed}
+  .a11y svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  
+  <div class="a11y" role="group" aria-label="Acessibilidade">
+    <button type="button" id="a11y-menos" aria-label="Diminuir tamanho da letra">A−</button>
+    <button type="button" id="a11y-mais" aria-label="Aumentar tamanho da letra">A+</button>
+    <button type="button" id="a11y-tema" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+  
+  <script>
+  (function(){
+    var root=document.documentElement,MIN=85,MAX=150,PASSO=10;
+    var get=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+    var set=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+    var msg=function(t){if(typeof toast==="function")toast(t)};
+    var mq=window.matchMedia("(prefers-color-scheme: dark)");
+    var btnT=document.getElementById("a11y-tema"),
+        mais=document.getElementById("a11y-mais"),
+        menos=document.getElementById("a11y-menos");
+    var tamanho=parseInt(get("ga_fonte"),10)||100;
+  
+    var salvo=get("ga_tema");
+    if(salvo==="dark"||salvo==="light")root.setAttribute("data-theme",salvo);
+  
+    function temaAtual(){return root.getAttribute("data-theme")||(mq.matches?"dark":"light")}
+    function atualizar(){
+      root.style.fontSize=tamanho+"%";
+      btnT.setAttribute("aria-pressed",temaAtual()==="dark");
+      mais.disabled=tamanho>=MAX;
+      menos.disabled=tamanho<=MIN;
+    }
+  
+    mais.addEventListener("click",function(){tamanho=Math.min(MAX,tamanho+PASSO);set("ga_fonte",tamanho);atualizar();msg("Letra em "+tamanho+"%")});
+    menos.addEventListener("click",function(){tamanho=Math.max(MIN,tamanho-PASSO);set("ga_fonte",tamanho);atualizar();msg("Letra em "+tamanho+"%")});
+    btnT.addEventListener("click",function(){
+      var novo=temaAtual()==="dark"?"light":"dark";
+      root.setAttribute("data-theme",novo);set("ga_tema",novo);atualizar();
+      msg(novo==="dark"?"Tema escuro":"Tema claro");
+    });
+  
+    atualizar();
+  })();
+  </script>
 </body>
 </html>
